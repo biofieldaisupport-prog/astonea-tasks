@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astonea Tasks</title>
+<meta name="theme-color" content="#004A61">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Astonea Tasks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#004A61;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font:600 18px Arial,sans-serif;background:#004A61;transition:opacity .4s}
+  #splash img{width:96px;height:96px;border-radius:22px}
+  #off{display:none;position:fixed;inset:0;align-items:center;justify-content:center;color:#fff;font:16px Arial,sans-serif;background:#004A61;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><div>Astonea Tasks</div><div style="font-weight:400;font-size:13px;opacity:.8">Loading…</div></div>
+<div id="off">No internet connection.<br>Please connect and open Astonea Tasks again.</div>
+<script>
+  // The live system (Google Apps Script). Personal links work too: ?u=M2 opens that person's folder.
+  var APP = 'https://script.google.com/macros/s/AKfycbyN0eGo-qTNrdVkEPb6PP6ax-toe3XBEjf1_RHUwtaIdjIE-VkTRTMMWil9i5wLzorDRw/exec';
+  var q = location.search || '';
+  try { if (!q && localStorage.getItem('astoneaQ')) q = localStorage.getItem('astoneaQ'); else if (q) localStorage.setItem('astoneaQ', q); } catch (e) {}
+  if (!navigator.onLine) { document.getElementById('off').style.display = 'flex'; document.getElementById('splash').remove(); }
+  else {
+    var f = document.createElement('iframe');
+    f.src = APP + q; f.allow = 'clipboard-write'; f.setAttribute('allowfullscreen', '');
+    f.onload = function () { var s = document.getElementById('splash'); if (s) { s.style.opacity = 0; setTimeout(function () { s.remove(); }, 400); } };
+    document.body.appendChild(f);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
